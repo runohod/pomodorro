@@ -7,12 +7,12 @@ export const TimerPanel = () => {
   const { mode, changeMode, remainingSeconds, status, toggleTimer, resetTimer } = useTimer();
 
   return (
-    <section className="min-w-0 rounded-3xl bg-[#241f2c] p-4 text-[#fff8f4] shadow-lg sm:p-6">
+    <section className="min-w-0 rounded-3xl bg-panel p-4 text-on-panel shadow-lg sm:p-6">
       <div className="mb-4 flex items-center justify-between gap-3">
         <h2 className="font-mono text-xs uppercase tracking-widest">
           Таймер
         </h2>
-        <span className="rounded-full border border-[#47414f] bg-[#302938] px-3 py-1 font-mono text-xs uppercase">
+        <span className="rounded-full border border-panel-border bg-panel-raised px-3 py-1 font-mono text-xs uppercase">
           Готов
         </span>
       </div>

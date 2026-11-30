@@ -13,14 +13,14 @@ export const TimerControls = ({ status, onToggle, onReset }: TimerControlsProps)
     <div className="flex flex-wrap justify-center gap-3">
       <button
         type="button"
-        className="rounded-full bg-[#ffab87] px-10 py-3 text-sm font-semibold text-[#241f2c] hover:bg-[#ffc0a4]"
+        className="rounded-full bg-accent px-10 py-3 text-sm font-semibold text-panel hover:bg-accent-hover"
         onClick={onToggle}
       >
         {statusLabels[status]}
       </button>
       <button
         type="button"
-        className="rounded-full border border-[#47414f] bg-[#302938] px-5 py-3 text-sm hover:bg-[#403749]"
+        className="rounded-full border border-panel-border bg-panel-raised px-5 py-3 text-sm hover:bg-panel-hover"
         onClick={onReset}
       >
         Сброс
