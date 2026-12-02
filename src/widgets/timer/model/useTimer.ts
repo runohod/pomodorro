@@ -14,6 +14,7 @@ export const useTimer = () => {
   const durationSeconds = modeDurations[mode];
   const [status, setStatus] = useState<TimerStatus>("ready");
   const [remainingSeconds, setRemainingSeconds] = useState(modeDurations.focus);
+  const [completedInCycle, setCompletedInCycle] = useState(0);
 
   function toggleTimer() {
     if (status === "running") {
@@ -42,11 +43,11 @@ export const useTimer = () => {
     deadlineRef.current = null;
   }
 
-    function resetTimer() {
+  function resetTimer() {
     deadlineRef.current = null;
     setRemainingSeconds(modeDurations[mode]);
     setStatus("ready");
-  };
+  }
 
   const deadlineRef = useRef<number | null>(null);
 
@@ -54,6 +55,7 @@ export const useTimer = () => {
     if (status !== "running") {
       return;
     }
+    
     const intervalId = setInterval(() => {
       if (deadlineRef.current !== null) {
         const remainingMilliseconds = deadlineRef.current - Date.now();
@@ -63,11 +65,30 @@ export const useTimer = () => {
         );
 
         setRemainingSeconds(secondsLeft);
+        if (secondsLeft === 0) {
+          deadlineRef.current = null;
+          setStatus("ready");
+          if (mode === "focus") {
+            const nextCompleted = completedInCycle + 1;
+            setCompletedInCycle(nextCompleted);
+            if (nextCompleted % 4 === 0) {
+              changeMode("longBreak");
+            } else {
+              changeMode("shortBreak");
+            }
+          }
+          if (mode === "shortBreak" || mode === "longBreak") {
+            if ( mode === "longBreak") {
+              setCompletedInCycle(0);
+            }
+            changeMode("focus");
+          }
+        }
       }
     }, 250);
 
     return () => clearInterval(intervalId);
-  }, [status]);
+  }, [status, mode, completedInCycle]);
 
   return {
     mode,
@@ -80,5 +101,7 @@ export const useTimer = () => {
     remainingSeconds,
     setRemainingSeconds,
     deadlineRef,
+    completedInCycle,
+    setCompletedInCycle,
   };
 };
