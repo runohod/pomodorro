@@ -22,9 +22,9 @@ export const TimerDial = ({ mode, remainingSeconds }: TimerDialProps) => {
       <div className="absolute inset-5 flex flex-col items-center justify-center gap-2 rounded-full border-[6px] border-panel-border bg-dial">
         <span
           aria-hidden="true"
-          className="absolute -top-1 left-1/2 size-2 -translate-x-1/2 rounded-full bg-accent"
+          className="absolute -top-1 left-1/2 size-2 -translate-x-1/2 rounded-full bg-timer-accent"
         />
-        <span className="font-mono text-xs tracking-widest text-accent">
+        <span className="font-mono text-xs tracking-widest text-timer-accent">
           {modeLabels[mode]}
         </span>
         <span className="font-mono text-5xl font-bold tabular-nums sm:text-6xl">

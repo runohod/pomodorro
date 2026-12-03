@@ -13,7 +13,7 @@ export const TimerControls = ({ status, onToggle, onReset }: TimerControlsProps)
     <div className="flex flex-wrap justify-center gap-3">
       <button
         type="button"
-        className="rounded-full bg-accent px-10 py-3 text-sm font-semibold text-panel hover:bg-accent-hover"
+        className="rounded-full bg-timer-accent px-10 py-3 text-sm font-semibold text-panel hover:bg-timer-accent-hover"
         onClick={onToggle}
       >
         {statusLabels[status]}

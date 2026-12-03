@@ -18,7 +18,7 @@ export const TimerModeSwitch = ({
         type="button"
         aria-pressed={mode === "focus"}
         onClick={() => onModeChange("focus")}
-        className="rounded-lg px-2 py-2 text-xs font-semibold sm:text-sm aria-pressed:bg-accent aria-pressed:text-panel"
+        className="rounded-lg px-2 py-2 text-xs font-semibold sm:text-sm aria-pressed:bg-timer-accent aria-pressed:text-panel"
       >
         Фокус
       </button>
@@ -26,7 +26,7 @@ export const TimerModeSwitch = ({
         type="button"
         aria-pressed={mode === "shortBreak"}
         onClick={() => onModeChange("shortBreak")}
-        className="rounded-lg px-2 py-2 text-xs hover:bg-panel-hover sm:text-sm aria-pressed:bg-accent aria-pressed:text-panel"
+        className="rounded-lg px-2 py-2 text-xs hover:bg-panel-hover sm:text-sm aria-pressed:bg-timer-accent aria-pressed:text-panel"
       >
         Короткий
       </button>
@@ -34,7 +34,7 @@ export const TimerModeSwitch = ({
         type="button"
         aria-pressed={mode === "longBreak"}
         onClick={() => onModeChange("longBreak")}
-        className="rounded-lg px-2 py-2 text-xs hover:bg-panel-hover sm:text-sm aria-pressed:bg-accent aria-pressed:text-panel"
+        className="rounded-lg px-2 py-2 text-xs hover:bg-panel-hover sm:text-sm aria-pressed:bg-timer-accent aria-pressed:text-panel"
       >
         Длинный
       </button>
