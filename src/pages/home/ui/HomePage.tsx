@@ -3,6 +3,7 @@ import { TimerPanel, useTimer } from "@/widgets/timer";
 import { useState } from "react";
 import { Dialog, DialogTitle } from "@/shared/ui/dialog";
 import { TimerSettingsForm } from "@/widgets/timer";
+import { DialogDescription } from "@/shared/ui/dialog";
 
 export const HomePage = () => {
   const {
@@ -125,8 +126,9 @@ const [isSettingsOpen, setIsSettingsOpen] = useState(false);
           </section>
         </div>
       </div>
-      <Dialog isOpen={isSettingsOpen} onOpenChange={setIsSettingsOpen}>
-        <DialogTitle>Настройки</DialogTitle>
+      <Dialog className="rounded-3xl p-6 sm:max-w-md" isOpen={isSettingsOpen} onOpenChange={setIsSettingsOpen}>
+        <DialogTitle className="text-xl font-bold">Настройки таймера</DialogTitle>
+        <DialogDescription className="text-timer-muted">Длительность интервалов в минутах</DialogDescription>
         <TimerSettingsForm settings={settings} onSave={saveSettings} onCancel={() => setIsSettingsOpen(false)} />
       </Dialog>
     </main>

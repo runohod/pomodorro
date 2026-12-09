@@ -13,3 +13,4 @@ export const settingsSchema = z.object({
   shortBreak: z.int().min(1).max(99),
   longBreak: z.int().min(1).max(99),
 });
+  
