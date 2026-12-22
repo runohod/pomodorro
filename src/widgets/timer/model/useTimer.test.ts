@@ -11,6 +11,7 @@ afterEach(() => {
 });
 
 test("После первой итерации выбирается короткий перерыв", () => {
+  jest.setSystemTime(new Date(2026, 9, 21, 12));
   const { result } = renderHook(() => useTimer());
   act(() => {
     result.current.toggleTimer();
@@ -22,12 +23,14 @@ test("После первой итерации выбирается коротк
   expect(result.current.status).toBe("ready");
   expect(result.current.remainingSeconds).toBe(300);
   expect(result.current.completedInCycle).toBe(1);
+  expect(result.current.todayStats).toEqual({ sessions: 1, minutes: 25 });
 
   act(() => {
     jest.advanceTimersByTime(60000);
   });
   expect(result.current.remainingSeconds).toBe(300);
   expect(result.current.completedInCycle).toBe(1);
+  expect(result.current.todayStats).toEqual({ sessions: 1, minutes: 25 });
 });
 
 test("Полный цикл + возврат в начальное состояние", () => {
