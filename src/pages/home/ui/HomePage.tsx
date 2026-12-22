@@ -15,6 +15,7 @@ export const HomePage = () => {
     resetTimer,
     settings,
     saveSettings,
+    todayStats,
   } = useTimer();
 
 const [isSettingsOpen, setIsSettingsOpen] = useState(false);
@@ -69,13 +70,15 @@ const [isSettingsOpen, setIsSettingsOpen] = useState(false);
             <div className="mt-3 grid grid-cols-2 gap-2">
               <div className="rounded-xl bg-card-muted p-3">
                 <p className="text-xs text-timer-muted">Сессии</p>
-                <p className="mt-2 font-mono text-3xl font-semibold">0</p>
+                <p className="mt-2 font-mono text-3xl font-semibold">
+                  {todayStats.sessions}
+                </p>
               </div>
 
               <div className="rounded-xl bg-card-muted p-3">
                 <p className="text-xs text-timer-muted">В фокусе</p>
                 <p className="mt-2 font-mono text-3xl font-semibold">
-                  0<span className="ml-1 font-sans text-xs font-normal">мин</span>
+                  {todayStats.minutes}<span className="ml-1 font-sans text-xs font-normal">мин</span>
                 </p>
               </div>
             </div>

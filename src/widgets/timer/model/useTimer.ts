@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { defaultSettings, type TimerSettings } from "./settings";
+import { getTodayStats, type DailySessions } from "./statistics";
 
 export type TimerMode = "focus" | "shortBreak" | "longBreak";
 export type TimerStatus = "ready" | "running" | "paused";
@@ -12,6 +13,12 @@ export const useTimer = () => {
   const [status, setStatus] = useState<TimerStatus>("ready");
   const [remainingSeconds, setRemainingSeconds] = useState(settings.focus * 60);
   const [completedInCycle, setCompletedInCycle] = useState(0);
+
+  const [daily, setDaily] = useState<DailySessions>({
+    day: new Date().toDateString(),
+    durationsMinutes: [],
+  });
+  const todayStats = getTodayStats(daily, new Date().toDateString());
 
   function saveSettings (newSettings: TimerSettings) {
     deadlineRef.current = null;
@@ -57,6 +64,23 @@ export const useTimer = () => {
   }
 
   useEffect(() => {
+    const now = new Date();
+    const nextDay = new Date(now.getTime());
+    nextDay.setHours(24, 0, 0, 0);
+
+    const timeoutId = setTimeout(() => {
+      const today = new Date().toDateString();
+      setDaily((previous) =>
+        previous.day === today
+          ? previous
+          : { day: today, durationsMinutes: [] },
+      );
+    }, nextDay.getTime() - now.getTime());
+
+    return () => clearTimeout(timeoutId);
+  }, [daily.day]);
+
+  useEffect(() => {
     if (status !== "running") {
       return;
     }
@@ -74,6 +98,15 @@ export const useTimer = () => {
           deadlineRef.current = null;
           setStatus("ready");
           if (mode === "focus") {
+            const today = new Date().toDateString();
+            setDaily((previous) => ({
+              day: today,
+              durationsMinutes:
+                previous.day === today
+                  ? [...previous.durationsMinutes, settings.focus]
+                  : [settings.focus],
+            }));
+
             const nextCompleted = completedInCycle + 1;
             setCompletedInCycle(nextCompleted);
             if (nextCompleted % 4 === 0) {
@@ -93,7 +126,7 @@ export const useTimer = () => {
     }, 250);
 
     return () => clearInterval(intervalId);
-  }, [status, mode, completedInCycle, changeMode]);
+  }, [status, mode, completedInCycle, changeMode, settings.focus]);
 
   return {
     mode,
@@ -111,5 +144,6 @@ export const useTimer = () => {
     settings,
     setSettings,
     saveSettings,
+    todayStats,
   };
 };
