@@ -13,4 +13,18 @@ export const settingsSchema = z.object({
   shortBreak: z.int().min(1).max(99),
   longBreak: z.int().min(1).max(99),
 });
-  
+
+export function loadSettings(): TimerSettings {
+  try {
+    const savedSettings = localStorage.getItem("pomodoro.settings");
+    if (savedSettings === null) {
+      return defaultSettings;
+    }
+
+    const value: unknown = JSON.parse(savedSettings);
+    const parsed = settingsSchema.safeParse(value);
+    return parsed.success ? parsed.data : defaultSettings;
+  } catch {
+    return defaultSettings;
+  }
+}

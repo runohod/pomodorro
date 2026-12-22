@@ -5,6 +5,7 @@ import { beforeEach, afterEach } from "@jest/globals";
 
 beforeEach(() => {
   jest.useFakeTimers();
+  localStorage.clear();
 });
 afterEach(() => {
   jest.useRealTimers();
@@ -209,4 +210,21 @@ test("Новый день не добавляет завершённый фок�
     jest.advanceTimersByTime(25 * 60 * 1000);
   });
   expect(result.current.todayStats).toEqual({ sessions: 1, minutes: 25 });
+});
+
+test("Восстанавливает сохранённую длительность после повторного открытия", () => {
+  const first = renderHook(() => useTimer());
+
+  act(() => {
+    first.result.current.saveSettings({
+      focus: 30,
+      shortBreak: 5,
+      longBreak: 15,
+    });
+  });
+
+  first.unmount();
+
+  const reopened = renderHook(() => useTimer());
+  expect(reopened.result.current.remainingSeconds).toBe(1800);
 });

@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import { defaultSettings, type TimerSettings } from "./settings";
+import { loadSettings, type TimerSettings } from "./settings";
 import { getTodayStats, type DailySessions } from "./statistics";
 
 export type TimerMode = "focus" | "shortBreak" | "longBreak";
@@ -7,7 +7,7 @@ export type TimerStatus = "ready" | "running" | "paused";
 
 export const useTimer = () => {
   const deadlineRef = useRef<number | null>(null);
-  const [settings, setSettings] = useState<TimerSettings>(defaultSettings);
+  const [settings, setSettings] = useState<TimerSettings>(loadSettings);
   const [mode, setMode] = useState<TimerMode>("focus");
   const durationSeconds = settings[mode] * 60;
   const [status, setStatus] = useState<TimerStatus>("ready");
@@ -25,6 +25,7 @@ export const useTimer = () => {
     setStatus("ready");
     setSettings(newSettings);
     setRemainingSeconds(newSettings[mode] * 60);
+    localStorage.setItem("pomodoro.settings", JSON.stringify(newSettings));
   };
 
   function toggleTimer () {
