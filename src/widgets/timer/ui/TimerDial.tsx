@@ -27,7 +27,7 @@ export const TimerDial = ({ mode, remainingSeconds }: TimerDialProps) => {
         <span className="font-mono text-xs tracking-widest text-timer-accent">
           {modeLabels[mode]}
         </span>
-        <span className="font-mono text-5xl font-bold tabular-nums sm:text-6xl">
+        <span className="font-mono text-5xl font-bold tabular-nums sm:text-6xl text-on-panel">
           {minutes.toString().padStart(2, "0")}:{seconds.toString().padStart(2, "0")}
         </span>
         <span className="font-mono text-xs tracking-widest text-panel-muted">
